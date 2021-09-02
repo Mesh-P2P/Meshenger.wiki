@@ -17,6 +17,7 @@ Standard types:
 - file.video
 - read
 - delete
+- config
 
 ### Texts are sent as follows:
 body: markdown text
@@ -26,6 +27,9 @@ body: index of the read message
 
 ### Delete messages are sent as follows:
 body: index of the message to be deleted
+
+### Config messages are sent as follows:
+body: a json-object containing the changed prefrences
 
 upon receiving, if the sender is authorized to delete the message, the node deletes that message
 
