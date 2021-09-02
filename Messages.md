@@ -65,3 +65,15 @@ upon receiving, if the sender is authorized to delete the message, the node dele
  }
  ```
  followed by the file
+
+### Collisions
+if two messages come in with the same index and their index is the highest existing, the message with the lower timestamp(it can't be lower than the previous) is saved and the other is discarded
+
+### Keeping the messages the same on all nodes
+if a node sends a message with a lower index than the most recent or asks to be updated, the receiver will send it all messages with index >= the index of the sent message as follows:
+```javascript
+{
+ type: messages,
+ messages: array of messages
+}
+```
